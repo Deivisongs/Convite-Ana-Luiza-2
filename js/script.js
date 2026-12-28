@@ -1,6 +1,6 @@
 const acoes = {
   local: {
-    url: "https://maps.google.com/?q=Normandia+Recepções+e+Eventos"
+    mapa: true
   },
   confirmar: {
     tela: true
@@ -17,6 +17,26 @@ const acoes = {
 
 const modal = document.getElementById("modal");
 const modalImagem = document.getElementById("modal-imagem");
+
+function linkMapa() {
+  const local = encodeURIComponent("Normandia Recepções e Eventos");
+  const ua = navigator.userAgent;
+
+  if (/iPhone|iPad|iPod/.test(ua)) return `https://maps.apple.com/?q=${local}`;
+  if (/Android/.test(ua)) return `geo:0,0?q=${local}`;
+  return `https://www.google.com/maps/search/?api=1&query=${local}`;
+}
+
+document.querySelectorAll(".botao img").forEach((imagem) => {
+  imagem.addEventListener("error", () => {
+    if (!imagem.dataset.tentativa) {
+      imagem.dataset.tentativa = "1";
+      imagem.src = `${imagem.getAttribute("src")}?v=2`;
+      return;
+    }
+    imagem.closest(".botao").classList.add("sem-imagem");
+  });
+});
 
 function tocarMagica() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -137,9 +157,9 @@ document.querySelectorAll(".botao").forEach((botao) => {
       abrirModal(acao);
     } else if (acao.tela) {
       abrirTelaConfirmar();
-    } else if (acao.url) {
+    } else if (acao.mapa) {
       setTimeout(() => {
-        window.location.href = acao.url;
+        window.location.href = linkMapa();
       }, 1000);
     }
   });
@@ -194,6 +214,7 @@ setInterval(() => {
 const abertura = document.getElementById("abertura");
 const video = document.getElementById("video-abertura");
 const principal = document.getElementById("principal");
+video.volume = 0.3;
 const controleMusica = document.getElementById("musica-controle");
 const AudioCtxMusica = window.AudioContext || window.webkitAudioContext;
 const contextoMusica = AudioCtxMusica ? new AudioCtxMusica() : null;
@@ -215,7 +236,7 @@ function criarFonteMusica() {
   fonteMusica.buffer = bufferMusica;
   fonteMusica.loop = true;
   const ganho = contextoMusica.createGain();
-  ganho.gain.value = 0.2;
+  ganho.gain.value = 0.1;
   fonteMusica.connect(ganho);
   ganho.connect(contextoMusica.destination);
   fonteMusica.start(0);

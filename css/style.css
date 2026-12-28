@@ -235,6 +235,16 @@ body {
   filter: brightness(0.95);
 }
 
+.botao.sem-imagem {
+  border: 2px solid #b8860b;
+  background: radial-gradient(circle, #fff7d6 0%, #f7d6df 70%);
+  box-shadow: 0 2px 8px rgba(90, 21, 52, 0.3);
+}
+
+.botao.sem-imagem img {
+  visibility: hidden;
+}
+
 .botao img {
   animation: flutuar 3.5s ease-in-out infinite;
 }

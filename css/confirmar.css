@@ -61,6 +61,34 @@
   margin-bottom: 4px;
 }
 
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9a3b8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #5a1534;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.campo input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9a3b8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #5a1534;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.campo input[type="number"]:focus,
+.campo select:focus {
+  outline: 2px solid #b8860b;
+  outline-offset: 1px;
+}
+
 .campo input[type="text"] {
   width: 100%;
   padding: 10px 12px;

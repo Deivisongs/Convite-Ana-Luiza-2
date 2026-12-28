@@ -32,13 +32,20 @@ function doPost(e) {
     aba = planilha.insertSheet(NOME_ABA);
   }
 
+  const cabecalho = ["Data/Hora", "Sexo", "Nome completo", "Número do calçado", "Comparecerá", "Virá acompanhado", "Nome do acompanhante"];
+
   if (aba.getLastRow() === 0) {
-    aba.appendRow(["Data/Hora", "Nome completo", "Comparecerá", "Virá acompanhado", "Nome do acompanhante"]);
+    aba.appendRow(cabecalho);
+  } else if (aba.getRange(1, 2).getValue() !== "Sexo") {
+    aba.insertRowBefore(1);
+    aba.getRange(1, 1, 1, cabecalho.length).setValues([cabecalho]);
   }
 
   aba.appendRow([
     new Date(),
+    dados.sexo,
     dados.nome,
+    dados.calcado,
     dados.comparecera,
     dados.acompanhado,
     dados.acompanhante
