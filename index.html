@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Convite - Ana Luiza 15 Anos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="abertura" id="abertura">
+    <img class="abertura__imagem" src="assets/convite-fechado.png" alt="Convite fechado">
+    <p class="abertura__texto">Clique para abrir</p>
+  </section>
+
+  <video class="video-abertura" id="video-abertura" src="assets/video-convite.mp4" playsinline preload="auto" hidden></video>
+
+  <main class="convite" id="principal" hidden>
+    <img class="convite__fundo" src="assets/fundo.jpeg" alt="Convite de 15 anos de Ana Luiza">
+
+    <button class="musica-controle" id="musica-controle" type="button" aria-label="Pausar música">🔊</button>
+
+    <nav class="convite__botoes" aria-label="Acoes do convite">
+      <div class="item">
+        <button class="botao" type="button" data-acao="confirmar" aria-label="Confirmar presença">
+          <img src="assets/btn-confirmar.png" alt="">
+        </button>
+        <span class="item__texto">Confirmar Presença</span>
+      </div>
+      <div class="item">
+        <button class="botao" type="button" data-acao="local" aria-label="Local do evento">
+          <img src="assets/btn-local.png" alt="">
+        </button>
+        <span class="item__texto">Local do Evento</span>
+      </div>
+      <div class="item">
+        <button class="botao" type="button" data-acao="manual" aria-label="Manual do convidado">
+          <img src="assets/btn-manual.png" alt="">
+        </button>
+        <span class="item__texto">Manual do Convidado</span>
+      </div>
+      <div class="item">
+        <button class="botao" type="button" data-acao="sugestao" aria-label="Sugestão de presentes">
+          <img src="assets/btn-sugestao.png" alt="">
+        </button>
+        <span class="item__texto">Sugestão de Presentes</span>
+      </div>
+    </nav>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__conteudo" role="dialog" aria-modal="true" aria-label="Sugestão de presentes">
+      <button class="modal__fechar" type="button" data-fechar aria-label="Fechar">&times;</button>
+      <img id="modal-imagem" src="" alt="">
+    </div>
+  </div>
+
+  <a class="admin-acesso" href="admin.html" aria-label="Área administrativa"></a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

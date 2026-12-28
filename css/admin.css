@@ -1,0 +1,176 @@
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #f7d6df;
+  color: #5a1534;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.admin {
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.admin__login {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  padding: 24px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(90, 21, 52, 0.2);
+}
+
+.admin__login h1,
+.admin__cabecalho h1 {
+  margin-bottom: 18px;
+  font-size: 22px;
+  font-weight: normal;
+  color: #8a2c52;
+  text-align: center;
+}
+
+.admin__lista {
+  width: 100%;
+  max-width: 960px;
+}
+
+.admin__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin__cabecalho h1 {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.admin__acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.campo label {
+  font-size: 15px;
+}
+
+.campo input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9a3b8;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #5a1534;
+}
+
+.campo input:focus {
+  outline: 2px solid #b8860b;
+  outline-offset: 1px;
+}
+
+.admin__erro {
+  min-height: 20px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #b00020;
+  text-align: center;
+}
+
+.botao-principal,
+.botao-secundario {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.botao-principal {
+  width: 100%;
+  border: none;
+  background: #8a2c52;
+  color: #ffffff;
+}
+
+.botao-principal:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.botao-secundario {
+  border: 1px solid #8a2c52;
+  background: #ffffff;
+  color: #8a2c52;
+}
+
+.admin__voltar {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #8a2c52;
+}
+
+#total {
+  font-size: 15px;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(90, 21, 52, 0.15);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0d3dd;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabela th {
+  background: #8a2c52;
+  color: #ffffff;
+  font-weight: normal;
+}
+
+.tabela tbody tr:nth-child(even) {
+  background: #fdf1f5;
+}
+
+.tabela__vazio {
+  text-align: center;
+  color: #8a2c52;
+}

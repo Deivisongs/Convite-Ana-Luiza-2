@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área administrativa - Confirmações</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <section class="admin__login" id="login">
+      <h1>Área administrativa</h1>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login-usuario">Login</label>
+          <input type="text" id="login-usuario" autocomplete="username" required>
+        </div>
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" autocomplete="current-password" required>
+        </div>
+        <p class="admin__erro" id="login-erro" aria-live="polite"></p>
+        <button class="botao-principal" type="submit">Entrar</button>
+      </form>
+      <a class="admin__voltar" href="index.html">Voltar ao convite</a>
+    </section>
+
+    <section class="admin__lista" id="lista" hidden>
+      <header class="admin__cabecalho">
+        <h1>Confirmações</h1>
+        <p id="total"></p>
+        <div class="admin__acoes">
+          <button class="botao-principal" type="button" id="baixar">Baixar planilha (CSV)</button>
+          <button class="botao-secundario" type="button" id="sair">Sair</button>
+        </div>
+      </header>
+      <div class="tabela-wrapper">
+        <table class="tabela">
+          <thead id="cabecalho"></thead>
+          <tbody id="corpo"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
