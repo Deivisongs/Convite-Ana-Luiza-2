@@ -1,4 +1,11 @@
-.convite__fundo {
+.tela-confirmar {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.tela-confirmar .convite__fundo {
   object-position: top center;
   transform: none;
 }
@@ -113,10 +120,16 @@
 }
 
 .formulario__voltar {
-  display: inline-block;
-  margin-top: 16px;
+  display: block;
+  margin: 16px auto 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
   font-size: 14px;
   color: #8a2c52;
+  text-align: center;
+  cursor: pointer;
 }
 
 .formulario__sucesso p {

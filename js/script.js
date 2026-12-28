@@ -3,7 +3,7 @@ const acoes = {
     url: "https://maps.google.com/?q=Normandia+Recepções+e+Eventos"
   },
   confirmar: {
-    url: "confirmar.html"
+    tela: true
   },
   manual: {
     imagem: "assets/manual.jpeg",
@@ -73,6 +73,20 @@ function abrirModal(acao) {
   modal.setAttribute("aria-hidden", "false");
 }
 
+const telaConfirmar = document.getElementById("tela-confirmar");
+
+function abrirTelaConfirmar() {
+  telaConfirmar.hidden = false;
+}
+
+function fecharTelaConfirmar() {
+  telaConfirmar.hidden = true;
+}
+
+document.querySelectorAll(".js-voltar").forEach((botao) => {
+  botao.addEventListener("click", fecharTelaConfirmar);
+});
+
 function fecharModal() {
   modal.classList.remove("aberto");
   modal.setAttribute("aria-hidden", "true");
@@ -87,6 +101,8 @@ document.querySelectorAll(".botao").forEach((botao) => {
 
     if (acao.imagem) {
       abrirModal(acao);
+    } else if (acao.tela) {
+      abrirTelaConfirmar();
     } else if (acao.url) {
       setTimeout(() => {
         window.location.href = acao.url;
@@ -102,31 +118,66 @@ document.addEventListener("pointerdown", (evento) => {
 const abertura = document.getElementById("abertura");
 const video = document.getElementById("video-abertura");
 const principal = document.getElementById("principal");
-const musica = new Audio("assets/musica.mp3");
-musica.loop = true;
-musica.volume = 0.2;
-
 const controleMusica = document.getElementById("musica-controle");
+const AudioCtxMusica = window.AudioContext || window.webkitAudioContext;
+const contextoMusica = AudioCtxMusica ? new AudioCtxMusica() : null;
+let bufferMusica = null;
+let fonteMusica = null;
+let desejaTocar = false;
 
 const iconeNota = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>`;
 const iconeNotaPausada = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /><path d="M3 3l18 18" /></svg>`;
 
 function atualizarControleMusica() {
-  const tocando = !musica.paused;
-  controleMusica.innerHTML = tocando ? iconeNota : iconeNotaPausada;
-  controleMusica.setAttribute("aria-label", tocando ? "Pausar música" : "Tocar música");
+  controleMusica.innerHTML = desejaTocar ? iconeNota : iconeNotaPausada;
+  controleMusica.setAttribute("aria-label", desejaTocar ? "Pausar música" : "Tocar música");
 }
 
-musica.addEventListener("play", atualizarControleMusica);
-musica.addEventListener("pause", atualizarControleMusica);
+function criarFonteMusica() {
+  if (fonteMusica || !bufferMusica) return;
+  fonteMusica = contextoMusica.createBufferSource();
+  fonteMusica.buffer = bufferMusica;
+  fonteMusica.loop = true;
+  const ganho = contextoMusica.createGain();
+  ganho.gain.value = 0.2;
+  fonteMusica.connect(ganho);
+  ganho.connect(contextoMusica.destination);
+  fonteMusica.start(0);
+}
+
+function tocarMusica() {
+  desejaTocar = true;
+  atualizarControleMusica();
+  if (!contextoMusica) return;
+  contextoMusica.resume().catch(() => {});
+  criarFonteMusica();
+}
+
+function pausarMusica() {
+  desejaTocar = false;
+  atualizarControleMusica();
+  if (contextoMusica) contextoMusica.suspend().catch(() => {});
+}
+
+if (contextoMusica) {
+  fetch("assets/musica.mp3")
+    .then((resposta) => resposta.arrayBuffer())
+    .then((dados) => contextoMusica.decodeAudioData(dados))
+    .then((buffer) => {
+      bufferMusica = buffer;
+      if (desejaTocar) criarFonteMusica();
+    })
+    .catch(() => {});
+}
+
 atualizarControleMusica();
 
 controleMusica.addEventListener("click", (evento) => {
   evento.stopPropagation();
-  if (musica.paused) {
-    musica.play().catch(() => {});
+  if (desejaTocar) {
+    pausarMusica();
   } else {
-    musica.pause();
+    tocarMusica();
   }
 });
 
@@ -144,7 +195,7 @@ function mostrarPrincipal() {
 abertura.addEventListener("click", () => {
   abertura.hidden = true;
   video.hidden = false;
-  musica.play().catch(() => {});
+  tocarMusica();
   video.play().catch(mostrarPrincipal);
 });
 
@@ -154,7 +205,7 @@ video.addEventListener("error", mostrarPrincipal);
 if (sessionStorage.getItem("conviteAberto")) {
   abertura.hidden = true;
   principal.hidden = false;
-  musica.play().catch(() => {});
+  tocarMusica();
 }
 
 modal.addEventListener("click", (evento) => {

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Convite - Ana Luiza 15 Anos</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/confirmar.css">
 </head>
 <body>
   <section class="abertura" id="abertura">
@@ -45,6 +46,51 @@
         <span class="item__texto">Sugestão de Presentes</span>
       </div>
     </nav>
+
+    <section class="tela-confirmar" id="tela-confirmar" hidden>
+      <img class="convite__fundo" src="assets/confirmar.jpeg" alt="">
+
+      <div class="formulario-area">
+        <form class="formulario" id="form-confirmar" novalidate>
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required>
+          </div>
+
+          <fieldset class="campo">
+            <legend>Você comparecerá?</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="comparecera" value="sim" required> Sim</label>
+              <label><input type="radio" name="comparecera" value="nao"> Não</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend>Você virá acompanhado?</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="acompanhado" value="sim" required> Sim</label>
+              <label><input type="radio" name="acompanhado" value="nao"> Não</label>
+            </div>
+          </fieldset>
+
+          <div class="campo" id="campo-acompanhante" hidden>
+            <label for="acompanhante">Nome do acompanhante</label>
+            <input type="text" id="acompanhante" name="acompanhante" autocomplete="off">
+          </div>
+
+          <p class="formulario__erro" id="erro" aria-live="polite"></p>
+
+          <button class="formulario__enviar" type="submit">Enviar</button>
+          <button class="formulario__voltar js-voltar" type="button">Voltar ao convite</button>
+        </form>
+
+        <div class="formulario__sucesso" id="sucesso" hidden>
+          <h1 class="formulario__titulo">Obrigado!</h1>
+          <p>Sua resposta foi registrada.</p>
+          <button class="formulario__voltar js-voltar" type="button">Voltar ao convite</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="modal" id="modal" aria-hidden="true">
@@ -56,6 +102,8 @@
 
   <a class="admin-acesso" href="admin.html" aria-label="Área administrativa"></a>
 
+  <script src="js/config.js"></script>
+  <script src="js/confirmar.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
