@@ -158,6 +158,14 @@ body {
   }
 }
 
+.convite {
+  touch-action: none;
+}
+
+.convite.com-formulario {
+  touch-action: auto;
+}
+
 .convite__fundo {
   position: absolute;
   inset: 0;
@@ -225,6 +233,32 @@ body {
 .botao:active {
   transform: scale(0.92);
   filter: brightness(0.95);
+}
+
+.botao img {
+  animation: flutuar 3.5s ease-in-out infinite;
+}
+
+.item:nth-child(2) .botao img {
+  animation-delay: -0.9s;
+}
+
+.item:nth-child(3) .botao img {
+  animation-delay: -1.8s;
+}
+
+.item:nth-child(4) .botao img {
+  animation-delay: -2.7s;
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
 }
 
 .botao:focus-visible {

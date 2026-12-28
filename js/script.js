@@ -46,13 +46,11 @@ function tocarMagica() {
   setTimeout(() => contexto.close(), 2000);
 }
 
-function criarBrilhos(x, y) {
-  const quantidade = 12;
-
+function criarBrilhos(x, y, quantidade = 12, distanciaMinima = 30, variacao = 40) {
   for (let i = 0; i < quantidade; i++) {
     const brilho = document.createElement("span");
     const angulo = (Math.PI * 2 * i) / quantidade + Math.random() * 0.5;
-    const distancia = 30 + Math.random() * 40;
+    const distancia = distanciaMinima + Math.random() * variacao;
 
     brilho.className = "brilho";
     brilho.style.left = `${x}px`;
@@ -66,6 +64,40 @@ function criarBrilhos(x, y) {
   }
 }
 
+let contextoEfeitos = null;
+let ultimoSomBrilho = 0;
+
+function garantirContextoEfeitos() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!contextoEfeitos) contextoEfeitos = new AudioCtx();
+  contextoEfeitos.resume().catch(() => {});
+}
+
+function tocarNotaBrilho(forcar = false) {
+  if (!contextoEfeitos) return;
+  const agora = Date.now();
+  if (!forcar && agora - ultimoSomBrilho < 180) return;
+  ultimoSomBrilho = agora;
+
+  const notas = [1318.51, 1568.0, 1760.0, 2093.0, 2349.32];
+  const frequencia = notas[Math.floor(Math.random() * notas.length)];
+  const inicio = contextoEfeitos.currentTime;
+  const oscilador = contextoEfeitos.createOscillator();
+  const ganho = contextoEfeitos.createGain();
+
+  oscilador.type = "sine";
+  oscilador.frequency.setValueAtTime(frequencia, inicio);
+  ganho.gain.setValueAtTime(0.0001, inicio);
+  ganho.gain.exponentialRampToValueAtTime(0.07, inicio + 0.01);
+  ganho.gain.exponentialRampToValueAtTime(0.0001, inicio + 0.5);
+
+  oscilador.connect(ganho);
+  ganho.connect(contextoEfeitos.destination);
+  oscilador.start(inicio);
+  oscilador.stop(inicio + 0.6);
+}
+
 function abrirModal(acao) {
   modalImagem.src = acao.imagem;
   modalImagem.alt = acao.alt;
@@ -77,10 +109,12 @@ const telaConfirmar = document.getElementById("tela-confirmar");
 
 function abrirTelaConfirmar() {
   telaConfirmar.hidden = false;
+  principal.classList.add("com-formulario");
 }
 
 function fecharTelaConfirmar() {
   telaConfirmar.hidden = true;
+  principal.classList.remove("com-formulario");
 }
 
 document.querySelectorAll(".js-voltar").forEach((botao) => {
@@ -111,9 +145,51 @@ document.querySelectorAll(".botao").forEach((botao) => {
   });
 });
 
+let arrastando = false;
+let ultimoPonto = { x: 0, y: 0 };
+
 document.addEventListener("pointerdown", (evento) => {
+  arrastando = true;
+  ultimoPonto = { x: evento.clientX, y: evento.clientY };
+  garantirContextoEfeitos();
   criarBrilhos(evento.clientX, evento.clientY);
+  tocarNotaBrilho(true);
 });
+
+document.addEventListener("pointermove", (evento) => {
+  if (!arrastando) return;
+  const distancia = Math.hypot(evento.clientX - ultimoPonto.x, evento.clientY - ultimoPonto.y);
+  if (distancia < 14) return;
+
+  ultimoPonto = { x: evento.clientX, y: evento.clientY };
+  criarBrilhos(evento.clientX, evento.clientY, 2, 8, 14);
+  tocarNotaBrilho();
+});
+
+function finalizarArraste() {
+  arrastando = false;
+}
+
+document.addEventListener("pointerup", finalizarArraste);
+document.addEventListener("pointercancel", finalizarArraste);
+
+const botoesPrincipais = document.querySelectorAll(".botao");
+
+setInterval(() => {
+  if (principal.hidden) return;
+
+  botoesPrincipais.forEach((botao) => {
+    if (Math.random() > 0.35) return;
+
+    const retangulo = botao.getBoundingClientRect();
+    const angulo = Math.random() * Math.PI * 2;
+    const raio = retangulo.width / 2 + 4;
+    const x = retangulo.left + retangulo.width / 2 + Math.cos(angulo) * raio;
+    const y = retangulo.top + retangulo.height / 2 + Math.sin(angulo) * raio;
+
+    criarBrilhos(x, y, 1, 6, 10);
+  });
+}, 700);
 
 const abertura = document.getElementById("abertura");
 const video = document.getElementById("video-abertura");
