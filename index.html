@@ -116,6 +116,14 @@
 
   <a class="admin-acesso" href="admin.html" aria-label="Área administrativa"></a>
 
+  <div class="modal" id="modal-mapa" aria-hidden="true">
+    <div class="modal__conteudo modal__conteudo--mapa" role="dialog" aria-modal="true" aria-label="Local do evento">
+      <button class="modal__fechar" type="button" data-fechar aria-label="Fechar">&times;</button>
+      <iframe class="mapa" id="mapa-iframe" title="Mapa do local do evento" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="mapa__abrir" id="mapa-abrir" href="#" rel="noopener">Abrir no aplicativo de mapas</a>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/confirmar.js"></script>
   <script src="js/script.js"></script>

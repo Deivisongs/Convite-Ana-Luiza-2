@@ -377,6 +377,36 @@ body {
   z-index: 1;
 }
 
+.modal__conteudo--mapa {
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  height: 60vh;
+  border: 0;
+  border-radius: 10px;
+  background: #f7d6df;
+}
+
+.mapa__abrir {
+  display: block;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 999px;
+  background: #8a2c52;
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+
 @media (max-width: 360px) {
   .convite__botoes {
     gap: 2%;

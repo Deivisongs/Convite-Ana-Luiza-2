@@ -22,7 +22,7 @@ function linkMapa() {
   const local = encodeURIComponent("Normandia Recepções e Eventos");
   const ua = navigator.userAgent;
 
-  if (/iPhone|iPad|iPod/.test(ua)) return `https://maps.apple.com/?q=${local}`;
+  if (/iPhone|iPad|iPod/.test(ua)) return `maps://?q=${local}`;
   if (/Android/.test(ua)) return `geo:0,0?q=${local}`;
   return `https://www.google.com/maps/search/?api=1&query=${local}`;
 }
@@ -141,9 +141,23 @@ document.querySelectorAll(".js-voltar").forEach((botao) => {
   botao.addEventListener("click", fecharTelaConfirmar);
 });
 
+const modalMapa = document.getElementById("modal-mapa");
+const mapaIframe = document.getElementById("mapa-iframe");
+const mapaAbrir = document.getElementById("mapa-abrir");
+
+function abrirModalMapa() {
+  mapaIframe.src = `https://www.google.com/maps?q=${encodeURIComponent("Normandia Recepções e Eventos")}&output=embed`;
+  mapaAbrir.href = linkMapa();
+  modalMapa.classList.add("aberto");
+  modalMapa.setAttribute("aria-hidden", "false");
+}
+
 function fecharModal() {
-  modal.classList.remove("aberto");
-  modal.setAttribute("aria-hidden", "true");
+  document.querySelectorAll(".modal.aberto").forEach((janela) => {
+    janela.classList.remove("aberto");
+    janela.setAttribute("aria-hidden", "true");
+  });
+  mapaIframe.src = "";
 }
 
 document.querySelectorAll(".botao").forEach((botao) => {
@@ -158,9 +172,7 @@ document.querySelectorAll(".botao").forEach((botao) => {
     } else if (acao.tela) {
       abrirTelaConfirmar();
     } else if (acao.mapa) {
-      setTimeout(() => {
-        window.location.href = linkMapa();
-      }, 1000);
+      abrirModalMapa();
     }
   });
 });
@@ -305,10 +317,12 @@ if (sessionStorage.getItem("conviteAberto")) {
   tocarMusica();
 }
 
-modal.addEventListener("click", (evento) => {
-  if (evento.target === modal || evento.target.closest("[data-fechar]")) {
-    fecharModal();
-  }
+document.querySelectorAll(".modal").forEach((janela) => {
+  janela.addEventListener("click", (evento) => {
+    if (evento.target === janela || evento.target.closest("[data-fechar]")) {
+      fecharModal();
+    }
+  });
 });
 
 document.addEventListener("keydown", (evento) => {
